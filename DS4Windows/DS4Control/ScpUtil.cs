@@ -4052,6 +4052,27 @@ namespace DS4Windows
             //outY = (absDisplayBounds.BottomRight.Y - absDisplayBounds.TopLeft.Y) * inY + absDisplayBounds.TopLeft.Y;
         }
 
+        /// <summary>
+        /// Map a [0.0, 1.0] touchpad position into the profile's screen region.
+        /// The region is measured from the top-left of the chosen absolute mouse
+        /// display, or of the main display when all displays are in use.
+        /// </summary>
+        public static void TranslateCoorToScreenRegion(
+            TouchpadAbsMouseSettings settings, double inX, double inY,
+            out double outX, out double outY)
+        {
+            // Read the live size; the cached bounds are only filled in once
+            // application settings have been loaded.
+            Rect desktop = SystemInformation.VirtualScreen;
+            // Windows places the main display's top-left corner at (0, 0).
+            double originX = absUseAllMonitors ? 0.0 : absDisplayBounds.Left;
+            double originY = absUseAllMonitors ? 0.0 : absDisplayBounds.Top;
+
+            settings.MapToScreenRegion(inX, inY, originX, originY,
+                desktop.Left, desktop.Top, desktop.Width, desktop.Height,
+                out outX, out outY);
+        }
+
         public static void PrepareAbsMonitorBounds(string edid)
         {
             bool foundMonitor = false;

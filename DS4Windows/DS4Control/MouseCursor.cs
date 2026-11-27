@@ -445,13 +445,18 @@ namespace DS4Windows
             double bY = minY * mY;
 
             currentX = currentX > maxX ? maxX : (currentX < minX ? minX : currentX);
-            currentY = currentY > maxY ? maxY : (currentX < minY ? minY : currentY);
+            currentY = currentY > maxY ? maxY : (currentY < minY ? minY : currentY);
 
             double absX = (currentX * mX - bX) / (double)DS4Touchpad.RESOLUTION_X_MAX;
             double absY = (currentY * mY - bY) / (double)DS4Touchpad.RESOLUTION_Y_MAX;
             //InputMethods.MoveAbsoluteMouse(absX, absY);
 
-            if (!Global.absUseAllMonitors)
+            if (absSettings.useScreenRegion)
+            {
+                Global.TranslateCoorToScreenRegion(absSettings, absX, absY,
+                    out absX, out absY);
+            }
+            else if (!Global.absUseAllMonitors)
             {
                 Global.TranslateCoorToAbsDisplay(absX, absY, out absX, out absY);
             }
@@ -464,7 +469,17 @@ namespace DS4Windows
         public void TouchCenterAbsolute()
         {
             //InputMethods.MoveAbsoluteMouse(0.5, 0.5);
-            Global.outputKBMHandler.MoveAbsoluteMouse(0.5, 0.5);
+            double centerX = 0.5, centerY = 0.5;
+            TouchpadAbsMouseSettings absSettings = Global.TouchAbsMouse[deviceNumber];
+            if (absSettings.useScreenRegion)
+            {
+                Global.TranslateCoorToScreenRegion(absSettings, centerX, centerY,
+                    out centerX, out centerY);
+                centerX = Math.Clamp(centerX, 0.0, 1.0);
+                centerY = Math.Clamp(centerY, 0.0, 1.0);
+            }
+
+            Global.outputKBMHandler.MoveAbsoluteMouse(centerX, centerY);
         }
 
         public void TouchMoveCursor(int dx, int dy, bool disableInvert = false)

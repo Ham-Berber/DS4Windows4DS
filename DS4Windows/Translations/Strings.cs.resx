@@ -6960,4 +6960,22 @@ Zálohování : </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>Probíhá inicializace zařízení {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows je zastaven</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>Pokud chcete ovladače používat přes DS4Windows, vyberte vpravo dole {0}.</value></data>
+  <data name="TouchAbsRegionEnable" xml:space="preserve">
+    <value>Omezit na oblast obrazovky</value>
+  </data>
+  <data name="TouchAbsRegionLeft" xml:space="preserve">
+    <value>Vlevo (X)</value>
+  </data>
+  <data name="TouchAbsRegionTop" xml:space="preserve">
+    <value>Nahoře (Y)</value>
+  </data>
+  <data name="TouchAbsRegionWidth" xml:space="preserve">
+    <value>Šířka</value>
+  </data>
+  <data name="TouchAbsRegionHeight" xml:space="preserve">
+    <value>Výška</value>
+  </data>
+  <data name="TouchAbsRegionHelp" xml:space="preserve">
+    <value>V pixelech od levého horního rohu displeje pro absolutní myš zvoleného v nastavení (nebo hlavního displeje, pokud žádný zvolen není). Omezen je pouze touchpad, běžné myši se to netýká.</value>
+  </data>
 </root>

@@ -6964,4 +6964,22 @@ i backup: </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>Inicjowanie urządzenia {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>Program DS4Windows jest zatrzymany</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>Wybierz „{0}” w prawym dolnym rogu, aby korzystać z kontrolerów za pośrednictwem DS4Windows.</value></data>
+  <data name="TouchAbsRegionEnable" xml:space="preserve">
+    <value>Ogranicz do obszaru ekranu</value>
+  </data>
+  <data name="TouchAbsRegionLeft" xml:space="preserve">
+    <value>Lewa (X)</value>
+  </data>
+  <data name="TouchAbsRegionTop" xml:space="preserve">
+    <value>Góra (Y)</value>
+  </data>
+  <data name="TouchAbsRegionWidth" xml:space="preserve">
+    <value>Szerokość</value>
+  </data>
+  <data name="TouchAbsRegionHeight" xml:space="preserve">
+    <value>Wysokość</value>
+  </data>
+  <data name="TouchAbsRegionHelp" xml:space="preserve">
+    <value>W pikselach, od lewego górnego rogu ekranu myszy absolutnej wybranego w Ustawieniach (lub ekranu głównego, jeśli żadnego nie wybrano). Ograniczenie dotyczy tylko panelu dotykowego, a nie zwykłej myszy.</value>
+  </data>
 </root>

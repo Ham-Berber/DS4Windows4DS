@@ -6962,4 +6962,22 @@ Das Backup: </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>{0} wird initialisiert…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows ist angehalten</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>Wähle unten rechts „{0}“, um deine Controller über DS4Windows zu verwenden.</value></data>
+  <data name="TouchAbsRegionEnable" xml:space="preserve">
+    <value>Auf Bildschirmbereich begrenzen</value>
+  </data>
+  <data name="TouchAbsRegionLeft" xml:space="preserve">
+    <value>Links (X)</value>
+  </data>
+  <data name="TouchAbsRegionTop" xml:space="preserve">
+    <value>Oben (Y)</value>
+  </data>
+  <data name="TouchAbsRegionWidth" xml:space="preserve">
+    <value>Breite</value>
+  </data>
+  <data name="TouchAbsRegionHeight" xml:space="preserve">
+    <value>Höhe</value>
+  </data>
+  <data name="TouchAbsRegionHelp" xml:space="preserve">
+    <value>In Pixeln, gemessen von der oberen linken Ecke des in den Einstellungen gewählten Bildschirms für die absolute Maus (sonst des Hauptbildschirms). Nur das Touchpad wird begrenzt, die normale Maus bleibt unverändert.</value>
+  </data>
 </root>

@@ -6993,4 +6993,22 @@ De backup: </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>{0} wordt geïnitialiseerd…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows is gestopt</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>Kies rechtsonder ‘{0}’ om je controllers via DS4Windows te gebruiken.</value></data>
+  <data name="TouchAbsRegionEnable" xml:space="preserve">
+    <value>Beperken tot schermgebied</value>
+  </data>
+  <data name="TouchAbsRegionLeft" xml:space="preserve">
+    <value>Links (X)</value>
+  </data>
+  <data name="TouchAbsRegionTop" xml:space="preserve">
+    <value>Boven (Y)</value>
+  </data>
+  <data name="TouchAbsRegionWidth" xml:space="preserve">
+    <value>Breedte</value>
+  </data>
+  <data name="TouchAbsRegionHeight" xml:space="preserve">
+    <value>Hoogte</value>
+  </data>
+  <data name="TouchAbsRegionHelp" xml:space="preserve">
+    <value>In pixels, gemeten vanaf de linkerbovenhoek van het in Instellingen gekozen scherm voor de absolute muis (of het hoofdscherm als er geen is gekozen). Alleen de touchpad wordt beperkt; je gewone muis niet.</value>
+  </data>
 </root>

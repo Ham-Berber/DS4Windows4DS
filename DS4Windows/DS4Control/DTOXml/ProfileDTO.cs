@@ -2818,6 +2818,8 @@ namespace DS4WinWPF.DS4Control.DTOXml
                 MaxZoneX = source.touchpadAbsMouse[deviceIndex].maxZoneX,
                 MaxZoneY = source.touchpadAbsMouse[deviceIndex].maxZoneY,
                 SnapToCenter = source.touchpadAbsMouse[deviceIndex].snapToCenter,
+                ScreenRegion = TouchpadScreenRegionSerializer.FromSettings(
+                    source.touchpadAbsMouse[deviceIndex]),
             };
 
             TouchpadMouseStickSettings = new TouchpadMouseStickSerializer()
@@ -3741,6 +3743,11 @@ namespace DS4WinWPF.DS4Control.DTOXml
             destination.touchpadRelMouse[deviceIndex].rotation = TouchRelMouseRotation;
             destination.touchpadRelMouse[deviceIndex].minThreshold = TouchRelMouseMinThreshold;
 
+            // Profiles without a region must not inherit one from earlier settings.
+            destination.touchpadAbsMouse[deviceIndex].ResetScreenRegion();
+            TouchpadAbsMouseSettings?.ScreenRegion?.ApplyTo(
+                destination.touchpadAbsMouse[deviceIndex]);
+
             if (TouchpadAbsMouseSettings != null)
             {
                 destination.touchpadAbsMouse[deviceIndex].maxZoneX = TouchpadAbsMouseSettings.MaxZoneX;
@@ -4656,6 +4663,95 @@ namespace DS4WinWPF.DS4Control.DTOXml
         {
             get => _snapToCenter.ToString();
             set => _snapToCenter = XmlDataUtilities.StrToBool(value);
+        }
+
+        // Null (and so absent from the XML) until the region is configured.
+        [XmlElement("ScreenRegion")]
+        public TouchpadScreenRegionSerializer ScreenRegion
+        {
+            get; set;
+        }
+    }
+
+    public class TouchpadScreenRegionSerializer
+    {
+        private bool _enabled = TouchpadAbsMouseSettings.DEFAULT_USE_SCREEN_REGION;
+        [XmlIgnore]
+        public bool Enabled
+        {
+            get => _enabled;
+            set => _enabled = value;
+        }
+
+        [XmlElement("Enabled")]
+        public string EnabledString
+        {
+            get => _enabled.ToString();
+            set => _enabled = XmlDataUtilities.StrToBool(value);
+        }
+
+        private int _left = TouchpadAbsMouseSettings.DEFAULT_REGION_LEFT;
+        [XmlElement("Left")]
+        public int Left
+        {
+            get => _left;
+            set => _left = ClampPosition(value);
+        }
+
+        private int _top = TouchpadAbsMouseSettings.DEFAULT_REGION_TOP;
+        [XmlElement("Top")]
+        public int Top
+        {
+            get => _top;
+            set => _top = ClampPosition(value);
+        }
+
+        private int _width = TouchpadAbsMouseSettings.DEFAULT_REGION_WIDTH;
+        [XmlElement("Width")]
+        public int Width
+        {
+            get => _width;
+            set => _width = ClampSize(value);
+        }
+
+        private int _height = TouchpadAbsMouseSettings.DEFAULT_REGION_HEIGHT;
+        [XmlElement("Height")]
+        public int Height
+        {
+            get => _height;
+            set => _height = ClampSize(value);
+        }
+
+        private static int ClampPosition(int value) => Math.Clamp(value,
+            TouchpadAbsMouseSettings.MIN_REGION_POSITION,
+            TouchpadAbsMouseSettings.MAX_REGION_POSITION);
+
+        private static int ClampSize(int value) => Math.Clamp(value,
+            TouchpadAbsMouseSettings.MIN_REGION_SIZE,
+            TouchpadAbsMouseSettings.MAX_REGION_SIZE);
+
+        public static TouchpadScreenRegionSerializer FromSettings(
+            TouchpadAbsMouseSettings source)
+        {
+            if (source.HasDefaultScreenRegion) return null;
+
+            return new TouchpadScreenRegionSerializer()
+            {
+                Enabled = source.useScreenRegion,
+                Left = source.regionLeft,
+                Top = source.regionTop,
+                Width = source.regionWidth,
+                Height = source.regionHeight,
+            };
+        }
+
+        public void ApplyTo(TouchpadAbsMouseSettings destination)
+        {
+            destination.useScreenRegion = Enabled;
+            destination.regionLeft = Left;
+            destination.regionTop = Top;
+            destination.regionWidth = Width;
+            destination.regionHeight = Height;
         }
     }
 

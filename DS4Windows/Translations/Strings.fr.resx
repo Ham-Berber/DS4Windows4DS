@@ -6987,4 +6987,22 @@ Le backup : </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>Initialisation de {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows est arrêté</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>Sélectionnez « {0} » en bas à droite pour utiliser vos manettes via DS4Windows.</value></data>
+  <data name="TouchAbsRegionEnable" xml:space="preserve">
+    <value>Limiter à une zone de l’écran</value>
+  </data>
+  <data name="TouchAbsRegionLeft" xml:space="preserve">
+    <value>Gauche (X)</value>
+  </data>
+  <data name="TouchAbsRegionTop" xml:space="preserve">
+    <value>Haut (Y)</value>
+  </data>
+  <data name="TouchAbsRegionWidth" xml:space="preserve">
+    <value>Largeur</value>
+  </data>
+  <data name="TouchAbsRegionHeight" xml:space="preserve">
+    <value>Hauteur</value>
+  </data>
+  <data name="TouchAbsRegionHelp" xml:space="preserve">
+    <value>En pixels, à partir du coin supérieur gauche de l’écran de souris absolue choisi dans les paramètres (ou de l’écran principal si aucun n’est choisi). Seul le pavé tactile est limité ; la souris habituelle n’est pas affectée.</value>
+  </data>
 </root>

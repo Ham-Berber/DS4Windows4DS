@@ -7001,4 +7001,22 @@
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>Инициализация устройства {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows остановлена</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>Нажмите «{0}» в правом нижнем углу, чтобы использовать контроллеры через DS4Windows.</value></data>
+  <data name="TouchAbsRegionEnable" xml:space="preserve">
+    <value>Ограничить областью экрана</value>
+  </data>
+  <data name="TouchAbsRegionLeft" xml:space="preserve">
+    <value>Слева (X)</value>
+  </data>
+  <data name="TouchAbsRegionTop" xml:space="preserve">
+    <value>Сверху (Y)</value>
+  </data>
+  <data name="TouchAbsRegionWidth" xml:space="preserve">
+    <value>Ширина</value>
+  </data>
+  <data name="TouchAbsRegionHeight" xml:space="preserve">
+    <value>Высота</value>
+  </data>
+  <data name="TouchAbsRegionHelp" xml:space="preserve">
+    <value>В пикселях от левого верхнего угла дисплея абсолютной мыши, выбранного в настройках (или основного дисплея, если ничего не выбрано). Ограничивается только сенсорная панель; обычная мышь не затрагивается.</value>
+  </data>
 </root>

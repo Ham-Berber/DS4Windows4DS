@@ -6963,4 +6963,22 @@ El backup: </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>Inicializando {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows está detenido</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>Selecciona «{0}» en la esquina inferior derecha para usar tus mandos a través de DS4Windows.</value></data>
+  <data name="TouchAbsRegionEnable" xml:space="preserve">
+    <value>Limitar a una región de la pantalla</value>
+  </data>
+  <data name="TouchAbsRegionLeft" xml:space="preserve">
+    <value>Izquierda (X)</value>
+  </data>
+  <data name="TouchAbsRegionTop" xml:space="preserve">
+    <value>Arriba (Y)</value>
+  </data>
+  <data name="TouchAbsRegionWidth" xml:space="preserve">
+    <value>Anchura</value>
+  </data>
+  <data name="TouchAbsRegionHeight" xml:space="preserve">
+    <value>Altura</value>
+  </data>
+  <data name="TouchAbsRegionHelp" xml:space="preserve">
+    <value>En píxeles, desde la esquina superior izquierda de la pantalla de ratón absoluto elegida en Ajustes (o la pantalla principal si no se ha elegido ninguna). Solo se limita el panel táctil; el ratón normal no se ve afectado.</value>
+  </data>
 </root>

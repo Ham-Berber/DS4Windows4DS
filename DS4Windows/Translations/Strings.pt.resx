@@ -6964,4 +6964,22 @@ O backup: </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>A inicializar {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>O DS4Windows está parado</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>Selecione «{0}» no canto inferior direito para usar os comandos através do DS4Windows.</value></data>
+  <data name="TouchAbsRegionEnable" xml:space="preserve">
+    <value>Limitar a uma região do ecrã</value>
+  </data>
+  <data name="TouchAbsRegionLeft" xml:space="preserve">
+    <value>Esquerda (X)</value>
+  </data>
+  <data name="TouchAbsRegionTop" xml:space="preserve">
+    <value>Topo (Y)</value>
+  </data>
+  <data name="TouchAbsRegionWidth" xml:space="preserve">
+    <value>Largura</value>
+  </data>
+  <data name="TouchAbsRegionHeight" xml:space="preserve">
+    <value>Altura</value>
+  </data>
+  <data name="TouchAbsRegionHelp" xml:space="preserve">
+    <value>Em píxeis, a partir do canto superior esquerdo do ecrã do rato absoluto escolhido nas Definições (ou do ecrã principal, se nenhum for escolhido). Apenas o painel tátil é limitado; o rato normal não é afetado.</value>
+  </data>
 </root>

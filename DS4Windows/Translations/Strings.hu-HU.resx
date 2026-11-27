@@ -6961,4 +6961,22 @@ A háttérben: </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>A(z) {0} inicializálása…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>A DS4Windows le van állítva</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>A vezérlők DS4Windows-on keresztüli használatához válaszd a jobb alsó sarokban a(z) {0} gombot.</value></data>
+  <data name="TouchAbsRegionEnable" xml:space="preserve">
+    <value>Korlátozás képernyőterületre</value>
+  </data>
+  <data name="TouchAbsRegionLeft" xml:space="preserve">
+    <value>Bal (X)</value>
+  </data>
+  <data name="TouchAbsRegionTop" xml:space="preserve">
+    <value>Felső (Y)</value>
+  </data>
+  <data name="TouchAbsRegionWidth" xml:space="preserve">
+    <value>Szélesség</value>
+  </data>
+  <data name="TouchAbsRegionHeight" xml:space="preserve">
+    <value>Magasság</value>
+  </data>
+  <data name="TouchAbsRegionHelp" xml:space="preserve">
+    <value>Képpontban, a Beállításokban az abszolút egérhez kiválasztott kijelző (ha nincs kiválasztva, a fő kijelző) bal felső sarkától mérve. Csak az érintőpadot korlátozza; a hagyományos egeret nem érinti.</value>
+  </data>
 </root>

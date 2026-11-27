@@ -2722,6 +2722,44 @@ namespace DS4WinWPF.DS4Forms.ViewModels
             }
         }
 
+        public bool TouchAbsMouseUseScreenRegion
+        {
+            get => Global.TouchAbsMouse[device].useScreenRegion;
+            set => Global.TouchAbsMouse[device].useScreenRegion = value;
+        }
+
+        public int TouchAbsMouseRegionLeft
+        {
+            get => Global.TouchAbsMouse[device].regionLeft;
+            set => Global.TouchAbsMouse[device].regionLeft = Math.Clamp(value,
+                TouchpadAbsMouseSettings.MIN_REGION_POSITION,
+                TouchpadAbsMouseSettings.MAX_REGION_POSITION);
+        }
+
+        public int TouchAbsMouseRegionTop
+        {
+            get => Global.TouchAbsMouse[device].regionTop;
+            set => Global.TouchAbsMouse[device].regionTop = Math.Clamp(value,
+                TouchpadAbsMouseSettings.MIN_REGION_POSITION,
+                TouchpadAbsMouseSettings.MAX_REGION_POSITION);
+        }
+
+        public int TouchAbsMouseRegionWidth
+        {
+            get => Global.TouchAbsMouse[device].regionWidth;
+            set => Global.TouchAbsMouse[device].regionWidth = Math.Clamp(value,
+                TouchpadAbsMouseSettings.MIN_REGION_SIZE,
+                TouchpadAbsMouseSettings.MAX_REGION_SIZE);
+        }
+
+        public int TouchAbsMouseRegionHeight
+        {
+            get => Global.TouchAbsMouse[device].regionHeight;
+            set => Global.TouchAbsMouse[device].regionHeight = Math.Clamp(value,
+                TouchpadAbsMouseSettings.MIN_REGION_SIZE,
+                TouchpadAbsMouseSettings.MAX_REGION_SIZE);
+        }
+
 
         public int TouchMouseStickDeadZone
         {

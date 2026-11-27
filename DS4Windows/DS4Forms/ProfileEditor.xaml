@@ -1858,6 +1858,29 @@
                                                 <CheckBox IsChecked="{Binding TouchAbsMouseSnapCenter}" VerticalContentAlignment="Center" VerticalAlignment="Center" Margin="8,0,0,0" Style="{DynamicResource BridgeLabeledCheckBoxStyle}"/>
                                             </StackPanel>
                                             <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
+                                                <Label Content="{lex:Loc TouchAbsRegionEnable}" ContentStringFormat="{}{0}:" Padding="0" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                                <CheckBox x:Name="touchAbsRegionCheck" IsChecked="{Binding TouchAbsMouseUseScreenRegion}" VerticalContentAlignment="Center" VerticalAlignment="Center" Margin="8,0,0,0" Style="{DynamicResource BridgeLabeledCheckBoxStyle}"/>
+                                            </StackPanel>
+                                            <WrapPanel Margin="0,0,0,4" IsEnabled="{Binding IsChecked, ElementName=touchAbsRegionCheck}">
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,16,8">
+                                                    <Label Content="{lex:Loc TouchAbsRegionLeft}" ContentStringFormat="{}{0}:" Padding="0" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                    <xctk:IntegerUpDown x:Name="touchAbsRegionLeftUD" MinWidth="90" Minimum="-32768" Maximum="32767" Value="{Binding TouchAbsMouseRegionLeft}" MinHeight="34" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,16,8">
+                                                    <Label Content="{lex:Loc TouchAbsRegionTop}" ContentStringFormat="{}{0}:" Padding="0" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                    <xctk:IntegerUpDown x:Name="touchAbsRegionTopUD" MinWidth="90" Minimum="-32768" Maximum="32767" Value="{Binding TouchAbsMouseRegionTop}" MinHeight="34" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,16,8">
+                                                    <Label Content="{lex:Loc TouchAbsRegionWidth}" ContentStringFormat="{}{0}:" Padding="0" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                    <xctk:IntegerUpDown x:Name="touchAbsRegionWidthUD" MinWidth="90" Minimum="1" Maximum="32767" Value="{Binding TouchAbsMouseRegionWidth}" MinHeight="34" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,16,8">
+                                                    <Label Content="{lex:Loc TouchAbsRegionHeight}" ContentStringFormat="{}{0}:" Padding="0" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                    <xctk:IntegerUpDown x:Name="touchAbsRegionHeightUD" MinWidth="90" Minimum="1" Maximum="32767" Value="{Binding TouchAbsMouseRegionHeight}" MinHeight="34" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </WrapPanel>
+                                            <TextBlock Text="{lex:Loc TouchAbsRegionHelp}" Style="{DynamicResource BridgeSectionDescriptionStyle}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
                                                 <ContentControl x:Name="touchContentControl3" MinWidth="400" HorizontalAlignment="Left" Margin="5,0,0,0"/>
                                             </StackPanel>
                                         </StackPanel>

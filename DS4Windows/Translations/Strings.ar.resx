@@ -6968,4 +6968,22 @@ Backup : </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>جارٍ تهيئة {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows متوقف</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>حدد {0} في الزاوية السفلية اليمنى لاستخدام وحدات التحكم عبر DS4Windows.</value></data>
+  <data name="TouchAbsRegionEnable" xml:space="preserve">
+    <value>قصر الحركة على منطقة من الشاشة</value>
+  </data>
+  <data name="TouchAbsRegionLeft" xml:space="preserve">
+    <value>اليسار (X)</value>
+  </data>
+  <data name="TouchAbsRegionTop" xml:space="preserve">
+    <value>الأعلى (Y)</value>
+  </data>
+  <data name="TouchAbsRegionWidth" xml:space="preserve">
+    <value>العرض</value>
+  </data>
+  <data name="TouchAbsRegionHeight" xml:space="preserve">
+    <value>الارتفاع</value>
+  </data>
+  <data name="TouchAbsRegionHelp" xml:space="preserve">
+    <value>بالبكسل، ويُقاس من الزاوية العلوية اليسرى لشاشة الماوس المطلق المختارة في الإعدادات (أو الشاشة الرئيسية إن لم تُختر شاشة). يقتصر التقييد على لوحة اللمس، ولا يتأثر الماوس العادي.</value>
+  </data>
 </root>

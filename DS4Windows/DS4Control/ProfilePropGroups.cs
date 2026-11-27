@@ -813,16 +813,75 @@ namespace DS4Windows
         public const int DEFAULT_MAXZONE_X = 90;
         public const int DEFAULT_MAXZONE_Y = 90;
         public const bool DEFAULT_SNAP_CENTER = false;
+        public const bool DEFAULT_USE_SCREEN_REGION = false;
+        public const int DEFAULT_REGION_LEFT = 0;
+        public const int DEFAULT_REGION_TOP = 0;
+        public const int DEFAULT_REGION_WIDTH = 1920;
+        public const int DEFAULT_REGION_HEIGHT = 1080;
+        public const int MIN_REGION_POSITION = -32768;
+        public const int MAX_REGION_POSITION = 32767;
+        public const int MIN_REGION_SIZE = 1;
+        public const int MAX_REGION_SIZE = 32767;
 
         public int maxZoneX = DEFAULT_MAXZONE_X;
         public int maxZoneY = DEFAULT_MAXZONE_Y;
         public bool snapToCenter = DEFAULT_SNAP_CENTER;
+
+        // Optional pixel rectangle that confines absolute touchpad movement.
+        public bool useScreenRegion = DEFAULT_USE_SCREEN_REGION;
+        public int regionLeft = DEFAULT_REGION_LEFT;
+        public int regionTop = DEFAULT_REGION_TOP;
+        public int regionWidth = DEFAULT_REGION_WIDTH;
+        public int regionHeight = DEFAULT_REGION_HEIGHT;
+
+        public bool HasDefaultScreenRegion =>
+            useScreenRegion == DEFAULT_USE_SCREEN_REGION &&
+            regionLeft == DEFAULT_REGION_LEFT &&
+            regionTop == DEFAULT_REGION_TOP &&
+            regionWidth == DEFAULT_REGION_WIDTH &&
+            regionHeight == DEFAULT_REGION_HEIGHT;
 
         public void Reset()
         {
             maxZoneX = DEFAULT_MAXZONE_X;
             maxZoneY = DEFAULT_MAXZONE_Y;
             snapToCenter = DEFAULT_SNAP_CENTER;
+            ResetScreenRegion();
+        }
+
+        public void ResetScreenRegion()
+        {
+            useScreenRegion = DEFAULT_USE_SCREEN_REGION;
+            regionLeft = DEFAULT_REGION_LEFT;
+            regionTop = DEFAULT_REGION_TOP;
+            regionWidth = DEFAULT_REGION_WIDTH;
+            regionHeight = DEFAULT_REGION_HEIGHT;
+        }
+
+        /// <summary>
+        /// Map a touchpad position to the screen region, expressed as a
+        /// fraction of the virtual desktop. All desktop values are in pixels.
+        /// </summary>
+        /// <param name="inX">Touchpad position in range [0.0, 1.0], left to right</param>
+        /// <param name="inY">Touchpad position in range [0.0, 1.0], top to bottom</param>
+        /// <param name="originX">Desktop X that regionLeft is measured from</param>
+        /// <param name="originY">Desktop Y that regionTop is measured from</param>
+        public void MapToScreenRegion(double inX, double inY,
+            double originX, double originY,
+            double desktopLeft, double desktopTop,
+            double desktopWidth, double desktopHeight,
+            out double outX, out double outY)
+        {
+            // A region of N pixels covers offsets 0 through N - 1.
+            double pixelX = originX + regionLeft +
+                Math.Round(Math.Clamp(inX, 0.0, 1.0) * (regionWidth - 1));
+            double pixelY = originY + regionTop +
+                Math.Round(Math.Clamp(inY, 0.0, 1.0) * (regionHeight - 1));
+
+            // Aim at the pixel center so that conversion to the integer output
+            // range cannot truncate into the neighbouring pixel.
+            outX = (pixelX + 0.5 - desktopLeft) / desktopWidth;
+            outY = (pixelY + 0.5 - desktopTop) / desktopHeight;
         }
     }
 

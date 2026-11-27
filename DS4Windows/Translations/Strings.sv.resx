@@ -6963,4 +6963,22 @@ och backup: </value>
   <data name="UI_28921D73B39580D4" xml:space="preserve"><value>Initierar {0}…</value></data>
   <data name="UI_4CB49E4CD89811DC" xml:space="preserve"><value>DS4Windows har stoppats</value></data>
   <data name="UI_3C152BCB8ECD152E" xml:space="preserve"><value>Välj {0} längst ned till höger för att använda handkontroller via DS4Windows.</value></data>
+  <data name="TouchAbsRegionEnable" xml:space="preserve">
+    <value>Begränsa till skärmområde</value>
+  </data>
+  <data name="TouchAbsRegionLeft" xml:space="preserve">
+    <value>Vänster (X)</value>
+  </data>
+  <data name="TouchAbsRegionTop" xml:space="preserve">
+    <value>Överkant (Y)</value>
+  </data>
+  <data name="TouchAbsRegionWidth" xml:space="preserve">
+    <value>Bredd</value>
+  </data>
+  <data name="TouchAbsRegionHeight" xml:space="preserve">
+    <value>Höjd</value>
+  </data>
+  <data name="TouchAbsRegionHelp" xml:space="preserve">
+    <value>I pixlar, mätt från övre vänstra hörnet på den skärm för absolut mus som valts i Inställningar (eller huvudskärmen om ingen valts). Endast styrplattan begränsas; din vanliga mus påverkas inte.</value>
+  </data>
 </root>
