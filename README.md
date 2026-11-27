@@ -1,68 +1,30 @@
-<div align="center">
+This is the original project that I forked from ---> https://github.com/Pav-Osmolski/DS4Windows
 
-# DS4Windows 5
+I added a small modification to make playing DS games in RetroArch (or I guess any fullscreen emulator) more convenient.
 
-Controller remapping, advanced feedback, and per-game profiles for Windows.
+![Screenshot that shows the modifications to DS4Windows](docs/images/IT_WORKS_2026-11-27.PNG)
 
-**Published by [Pav-Osmolski](https://github.com/Pav-Osmolski).**
+As seen in the screenshot above, an option is added to allow you to choose a region of the screen to constrain the mouse in when using a DualShock 4's touch pad (could work for the DualSense too, idk).
 
-[**Website**](https://pav-osmolski.github.io/DS4Windows/) · [**Download**](https://github.com/Pav-Osmolski/DS4Windows/releases) · [Documentation](docs/README.md) · [Changelog](CHANGELOG.md) · [Community](https://www.reddit.com/r/DS4Windows/) · [Support on Ko-fi](https://ko-fi.com/devilhood42)
+This way, you can use the WHOLE touch pad to manipulate the emulated bottom screen touch screen, instead of being limited to a tiny region of your touch pad. Now you can use the whole touch pad to interact with a small region on your monitor. This makes it much easier to be precise in games.
 
-[![Releases](https://img.shields.io/github/v/release/Pav-Osmolski/DS4Windows?logo=github&label=release)](https://github.com/Pav-Osmolski/DS4Windows/releases)
-[![.NET 10.0](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
-[![Main build](https://github.com/Pav-Osmolski/DS4Windows/actions/workflows/ci-build.yml/badge.svg?branch=main)](https://github.com/Pav-Osmolski/DS4Windows/actions/workflows/ci-build.yml?query=branch%3Amain)
-[![Required USB/IP: usbip-win2 0.9.8.1](https://img.shields.io/badge/USB%2FIP_required-0.9.8.1-blue)](https://github.com/vadimgrn/usbip-win2/releases/tag/v.0.9.8.1)
+For a 1920x1080p monitor, and emulating a DS game in RetroArch, with integer scaling enabled, and with no "screen gap", these parameters will keep your cursor within the touch screen:
 
-![DS4Windows VIIPER](docs/images/promo/DS4Windows.webp)
+Limit to screen region ☑
 
-<img src="docs/images/site/overview.webp" width="1000" alt="DS4Windows overview with a connected controller and profile controls">
+Left (X): 704 (How far the left edge of the region we are making is from the left edge of your monitor)
 
-</div>
+Top (Y): 540 (How far the top edge of the region we are making is from the top edge of your monitor)
 
-## Why this fork exists
+Width: 512
 
-I’m building this fork as the actively maintained successor to earlier DS4Windows versions. The work focuses on fixing long-standing controller, profile and connection bugs and adding features users have asked for. DS4Windows, its VIIPER backend and DS4Updater are maintained together so setup, controller emulation and updates work as a matched package.
+Height: 384
 
-### Major improvements
+You will need to adjust these values if your monitor is a different resolution, you are not playing games integer-scaled, or with a screen gap, etc.
 
-- **A clearer, more consistent interface.** Search Settings and return to the last page you used. The reorganised Profile Editor puts live readings alongside Axis Config, with more consistent spacing, scrolling and light and dark themes across the app.
-- **More readable Output Slots.** See which physical controller feeds each numbered slot. Long names wrap, and fitted or saved column widths appear on the first frame.
-- **Safer profile editing.** A failed save or rename preserves the original profile. Retry or discard unsaved Overview changes. Enabled Special Actions save reliably, and reusing the profile serializer cuts overhead when switching profiles.
-- **Broader controller compatibility.** Adds USB and Bluetooth input for Switch 2 Pro and Bluetooth support for standalone and paired Joy-Con 2. DualShock 3 mappings can retain pressure sensitivity when mapped to analogue triggers or stick axes. [Controller compatibility](docs/controller-compatibility.md)
-- **More reliable reconnects and shutdown.** Bluetooth and DualShock 3 reconnects recover more reliably after a disconnect. Failed virtual-controller removals can be retried, replacement bindings are protected, and shutdown can continue if one device fails to clean up.
-- **More predictable feedback and passthrough.** Native DualSense haptics and adaptive triggers can run alongside profile lightbar settings and configurable player and mute indicators. Fixes cover touchpad-click remapping and passthrough, partial DualShock 4 feedback packets, and virtual keyboard and mouse state. [Controller audio and feedback](docs/controller-audio.md)
-- **Safer VIIPER and USB/IP setup.** Setup verifies the bundled backend and driver, detects competing startup entries, and can repair known USB/IP leftovers. The app checks backend readiness before presenting virtual controllers and lets you hide the VIIPER tray icon. [Setup and migration](docs/getting-started.md)
-- **Diagnostics you can act on.** See driver versions, backend readiness and whether the app is installed or portable. Copy diagnostic details, test four XInput slots, and capture controller timing or measure Profile Editor loading when investigating a problem. [Log and diagnostics](docs/user-guide.md#log-and-diagnostics)
-- **Coordinated updates and documented releases.** DS4Updater supports both installed and portable copies. Releases include matching source archives, checksums, build records and dependency notices, with illustrated guides and automated installer and upgrade checks. [Release history](CHANGELOG.md)
+I recommend taking a screenshot of your game, and then opening it in a image manipulator to work out the exact values you would need for your specific setup.
 
-The project builds on [hbashton's DS4Windows](https://github.com/hbashton/DS4Windows) and the wider DS4Windows community. See the [changelog](CHANGELOG.md) for fixes, new features and contributor credits.
-
-## What you can do
-
-- **Choose the output your game expects.** Use Xbox 360, Xbox One / Series, DualShock 4, DualSense / Edge, or Switch 2 Pro output. **Generic Joystick** supports games that accept DirectInput or WinMM and gives you six axes, sixteen assignable buttons and a POV hat. [Choose an output](docs/controller-compatibility.md#choose-the-controller-the-game-should-see)
-- **Build profiles around how you play.** Remap buttons, sticks, gyro and touchpad to controller, keyboard or mouse inputs. Configure macros, Special Actions and stick response, then use Auto Profiles to switch by game or window title. [Profile Editor guide](docs/profile-editor.md)
-- **Tune controller feedback.** Preview lightbar changes and adaptive-trigger effects, configure Audio Haptics, and forward supported native DualSense feedback. Support depends on the controller, connection and game. [Controller audio and feedback](docs/controller-audio.md)
-- **Manage and troubleshoot your setup.** Name individual controllers, check input and battery status, manage VIIPER, USB/IP and HidHide, and capture diagnostics from the Log page. [App guide](docs/user-guide.md)
-
-Physical inputs include DualShock 3 and 4, DualSense and DualSense Edge, Switch Pro and Switch 2 Pro, and Joy-Con and Joy-Con 2. See the [controller and connection guide](docs/controller-compatibility.md) for model-specific support.
-
-## Get started
-
-1. Download the **x64 Setup EXE** and follow the prompts. Setup includes the matching VIIPER backend and USB/IP driver. Enable HidHide to help prevent double input, and restart Windows when prompted. [Downloads](https://github.com/Pav-Osmolski/DS4Windows/releases)
-2. Connect your controller, choose a profile, and select the emulated controller your game supports. Xbox 360 is a useful first choice for XInput games. [Getting started](docs/getting-started.md)
-3. For a DirectInput or WinMM game, choose **Generic Joystick** and set the axis layout and trigger mode in the Profile Editor before binding controls in the game. [Generic Joystick guide](docs/directinput-preview-guide.md)
-
-**Requirements** are Windows 10 or 11 x64 and the [Visual C++ x64 runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe). The .NET runtime is bundled.
-
-**Portable** users can extract the complete x64 ZIP to a writable local folder outside Program Files and open `DS4Windows.exe`. Keep the bundled folders together and use the matching USB/IP driver. [Portable setup](docs/getting-started.md#portable-zip)
-
-**Moving from another DS4Windows fork?** Back up your settings and profiles, then use the migration steps to retire the previous copy and its startup entries. Setup can identify competing startups and help resolve incompatible USB/IP installs. Routine updates within this fork can be applied in place. [Migration guide](docs/getting-started.md#moving-from-another-fork)
-
-## Get help and contribute
-
-- [Troubleshooting](docs/troubleshooting.md) and [illustrated documentation](docs/README.md)
-- [Report a bug](https://github.com/Pav-Osmolski/DS4Windows/issues) or [ask a question](https://github.com/Pav-Osmolski/DS4Windows/discussions)
-- [Contribute](contributing.md) · [Contributors](contributors.md) · [VIIPER backend](https://github.com/Pav-Osmolski/VIIPER) · [DS4Updater](https://github.com/Pav-Osmolski/DS4Updater)
+Credits and licensing below, copied from the original page ( https://github.com/Pav-Osmolski/DS4Windows ):
 
 ## Credits and licensing
 
