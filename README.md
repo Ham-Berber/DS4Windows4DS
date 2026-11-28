@@ -1,3 +1,5 @@
+※ The feature I added is in the "touch-region" branch. Click "main ▾" near the top and select "touch-region", or click this link ---> https://github.com/Ham-Berber/DS4Windows4DS/tree/touch-region ※
+
 This is the original project that I forked from ---> https://github.com/Pav-Osmolski/DS4Windows
 
 I added a small modification to make playing DS games in RetroArch (or I guess any fullscreen emulator) more convenient.
