@@ -293,38 +293,7 @@ namespace DS4WinWPF.DS4Forms
 
             // Log exceptions that might occur
             Util.LogAssistBackgroundTask(tempTask);
-#if !BETA_VERSION
-            tempTask = Task.Delay(100).ContinueWith(_ =>
-            {
-                int checkwhen = Global.CheckWhen;
-                if (!PortableLabContext.IsActive && checkwhen > 0 && DateTime.Now >= Global.LastChecked + TimeSpan.FromHours(checkwhen))
-                {
-                    try
-                    {
-                        if (Changelog.CheckNewerReleaseExists(out string releaseTag, false))
-                        {
-                            DisplayUpdaterWindow(releaseTag);
-                        }
-                    }
-                    catch
-                    {
-                        Dispatcher.Invoke(() => MessageBox.Show(Strings.FailedToRetrieveLatestVersion, global::DS4Windows.UiText.Get("DS4Windows Updater")));
-                        // bubble the exception up to allow to see what's wrong in the log
-                        throw;
-                    }
-
-                    Global.LastChecked = DateTime.Now;
-                }
-
-                // Check if main window closing was requested from app update.
-                // Quit task early
-                //if (contextclose)
-                //{
-                //    return;
-                //}
-            });
-#endif
-            Util.LogAssistBackgroundTask(tempTask);
+            // DS4Windows4DS: Disable upstream application update checks.
         }
 
         private async Task RunLateControllerChecksAsync(bool startStopped)
