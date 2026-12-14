@@ -22,7 +22,7 @@ To work out what values you would need, I recommend taking a screenshot of your 
 <BR>
 <BR>
 ![A](docs/guide/DS4W4DS_Hybrid_(Focus_Top)_Example.png)\
-To give an example, if you are running RetroArch with integer scaling enabled:\
+To give an example, if you have a 1920 x 1080 resolution monitor and are running RetroArch with integer scaling enabled:\
 Settings --> Video --> Scaling --> Integer Scale: ON\
 And melonDS DS with this layout:\
 Main Menu --> Quick Menu --> Core Options --> Screen --> Layout #1: Hybrid (Focus Top)\
@@ -34,6 +34,7 @@ Left (X): 1216, Top (Y): 540, Width: 512, Height: 384.
 <BR>
 ![B](docs/guide/DS4W4DS_Top-Bottom+64pxGap_Example.png)\
 Here's another example for the following settings:\
+Your monitor's resolution: 1920x1080\
 Settings --> Video --> Scaling --> Integer Scale: ON\
 Main Menu --> Quick Menu --> Core Options --> Screen --> Layout #1: Top/Bottom\
 Main Menu --> Quick Menu --> Core Options --> Screen --> Screen Gap: 64px\
