@@ -40,3 +40,18 @@ Main Menu --> Quick Menu --> Core Options --> Screen --> Layout #1: Top/Bottom\
 Main Menu --> Quick Menu --> Core Options --> Screen --> Screen Gap: 64px\
 The values would be:\
 Left (X): 704, Top (Y): 604, Width: 512, Height: 384.
+
+## Acknowledgements
+
+DS4Windows4DS is a fork of [Pav-Osmolski's DS4Windows](https://github.com/Pav-Osmolski/DS4Windows).
+
+Special thanks to:
+
+- [Pav-Osmolski](https://github.com/Pav-Osmolski) for maintaining the version of DS4Windows upon which this fork is based.
+- [hbashton](https://github.com/hbashton), [Schmaldeo](https://github.com/schmaldeo), and [Ryochan7](https://github.com/Ryochan7) for their continued development of DS4Windows over the years.
+- [Jays2Kings](https://github.com/Jays2Kings) for creating the original DS4Windows.
+- [Nefarius](https://github.com/nefarius) for developing ViGEm and HidHide.
+- [SundayMoments](https://github.com/SundayMoments) for developing DS5 Bridge.
+- Everyone else who has contributed to DS4Windows and its associated projects over the years.
+
+See [contributors.md](contributors.md) and [NOTICE.txt](NOTICE.txt) for additional credits and third-party license information.
